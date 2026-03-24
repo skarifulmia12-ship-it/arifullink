@@ -1,0 +1,246 @@
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<title>CSB BANGLADESH | Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{
+  margin:0;
+  font-family:"Courier New", monospace;
+  background: linear-gradient(rgba(0,0,0,.85), rgba(0,0,0,.85)), url("YOUR_BACKGROUND_IMAGE_LINK_HERE");
+  background-size:cover;
+  background-position:center;
+  background-attachment:fixed;
+  color:#fff;
+}
+header{text-align:center;padding:30px;}
+header h1{
+  color:#00ffcc;
+  text-shadow:0 0 5px #00ffcc,0 0 15px #00ffcc,0 0 25px #00ffcc;
+  font-size:50px;margin:0;
+}
+header img.profile{
+  width:140px;height:140px;border-radius:50%;
+  border:2px solid #ff00ff;
+  box-shadow:0 0 18px #ff00ff;margin:10px 0;
+}
+header h3{
+  color:#ff00ff;
+  text-shadow:0 0 5px #ff00ff,0 0 15px #ff00ff,0 0 25px #ff00ff;
+  font-size:28px;margin:5px 0;
+}
+header a button{
+  background:linear-gradient(135deg,#ffaa00,#ffaa00);
+  color:#000;border:none;padding:12px 20px;
+  font-weight:bold;border-radius:8px;
+  box-shadow:0 0 12px #ffaa00;
+  cursor:pointer;
+}
+header a button:hover{opacity:.85;}
+
+.container{max-width:920px;margin:auto;padding:15px;}
+.card{
+  border-radius:12px;
+  padding:20px;
+  margin-bottom:18px;
+  background:rgba(0,0,0,.7);
+}
+.card h3{
+  margin-bottom:12px;
+  text-shadow:0 0 5px,0 0 15px,0 0 25px;
+  font-size:20px;
+}
+input, textarea{width:100%;padding:10px;margin:8px 0 12px;background:#020406;color:#fff;border-radius:6px;border:none;}
+input[type=number]{max-width:150px;}
+button{padding:10px 16px;margin-top:5px;border-radius:8px;border:none;cursor:pointer;font-weight:bold;}
+
+.card:nth-child(1){border:1px solid #00ffcc; box-shadow:0 0 15px #00ffcc;}
+.card:nth-child(2){border:1px solid #ff00ff; box-shadow:0 0 15px #ff00ff;}
+.card:nth-child(3){border:1px solid #ffaa00; box-shadow:0 0 15px #ffaa00;}
+.card:nth-child(4){border:1px solid #00ffff; box-shadow:0 0 15px #00ffff;}
+.card:nth-child(5){border:1px solid #ffff00; box-shadow:0 0 15px #ffff00;}
+.card:nth-child(6){border:1px solid #ff0055; box-shadow:0 0 15px #ff0055;}
+.card:nth-child(7){border:1px solid #00ff55; box-shadow:0 0 15px #00ff55;}
+.card:nth-child(8){border:1px solid #5500ff; box-shadow:0 0 15px #5500ff;}
+.card:nth-child(9){border:1px solid #ffaa00; box-shadow:0 0 15px #ffaa00;}
+.card:nth-child(10){border:1px solid #aa00ff; box-shadow:0 0 15px #aa00ff;}
+.card:nth-child(11){border:1px solid #ffaa00; box-shadow:0 0 15px #ffaa00;}
+.card:nth-child(12){border:1px solid #00aaff; box-shadow:0 0 15px #00aaff;}
+.card:nth-child(13){border:1px solid #ff00aa; box-shadow:0 0 15px #ff00aa;}
+.card:nth-child(14){border:1px solid #00ffaa; box-shadow:0 0 15px #00ffaa;}
+.card:nth-child(15){border:1px solid #aaffaa; box-shadow:0 0 15px #aaffaa;}
+.card:nth-child(16){border:1px solid #ffaa55; box-shadow:0 0 15px #ffaa55;}
+.card:nth-child(17){border:1px solid #ff5555; box-shadow:0 0 15px #ff5555;}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>CSB BANGLADESH</h1>
+  <img class="profile" src="https://i.ibb.co/fVkGtPsw/20251222-210053.png" alt="Developer">
+  <h3>♓️➢ʟᴍ ʟɪᴍᴏɴ➢♓️</h3>
+  <a href="https://t.me/CSB_Bangaldesh22" target="_blank"><button>JOIN TELEGRAM</button></a>
+</header>
+
+<div class="container">
+<script>let sendLimit=500;</script>
+
+<div class="card"><h3>1️⃣ Bot Token</h3><input id="token" placeholder="Enter Bot Token"></div>
+
+<div class="card"><h3>2️⃣ Chat ID</h3><input id="chatid" placeholder="Enter Chat ID"></div>
+
+<div class="card"><h3>3️⃣ Text Message (format + link)</h3>
+<textarea id="textMsg" placeholder="Your message"></textarea>
+<input id="textCount" type="number" placeholder="Send count (max 500)">
+<button onclick="sendText()">Send Text</button>
+</div>
+
+<div class="card"><h3>4️⃣ Image</h3>
+<input type="file" id="imgFile" accept="image/*">
+<input id="imgCount" type="number" placeholder="Send count (max 500)">
+<button onclick="sendImage()">Send Image</button></div>
+
+<div class="card"><h3>5️⃣ Video</h3>
+<input type="file" id="videoFile" accept="video/*">
+<input id="videoCount" type="number" placeholder="Send count (max 500)">
+<button onclick="sendVideo()">Send Video</button></div>
+
+<div class="card"><h3>6️⃣ GIF / Animation</h3>
+<input type="file" id="gifFile" accept="image/gif">
+<input id="gifCount" type="number" placeholder="Send count (max 500)">
+<button onclick="sendGif()">Send GIF</button></div>
+
+<div class="card"><h3>7️⃣ Audio</h3>
+<input type="file" id="audioFile" accept="audio/*">
+<input id="audioCount" type="number" placeholder="Send count (max 500)">
+<button onclick="sendAudio()">Send Audio</button></div>
+
+<div class="card"><h3>8️⃣ Voice (Live Recorder)</h3>
+<button id="startRec">Start Recording</button>
+<button id="stopRec" disabled>Stop & Send</button>
+<input id="voiceCount" type="number" placeholder="Send count (max 500)">
+<p id="recStatus">Not recording</p></div>
+
+<div class="card"><h3>9️⃣ Document (PDF / ZIP / Any)</h3>
+<input type="file" id="docFile">
+<input id="docCount" type="number" placeholder="Send count (max 500)">
+<button onclick="sendDocument()">Send Document</button></div>
+
+<div class="card"><h3>🔟 Location</h3>
+<input id="lat" placeholder="Latitude">
+<input id="lon" placeholder="Longitude">
+<input id="locCount" type="number" placeholder="Send count (max 500)">
+<button onclick="sendLocation()">Send Location</button></div>
+
+<div class="card"><h3>1️⃣1️⃣ Contact</h3>
+<input id="cname" placeholder="Name">
+<input id="cphone" placeholder="Phone">
+<input id="contactCount" type="number" placeholder="Send count (max 500)">
+<button onclick="sendContact()">Send Contact</button></div>
+
+<div class="card"><h3>1️⃣2️⃣ Poll / Quiz</h3>
+<input id="pollQ" placeholder="Question">
+<input id="pollOps" placeholder="Options (comma separated)">
+<input id="pollCount" type="number" placeholder="Send count (max 500)">
+<button onclick="sendPoll()">Send Poll</button></div>
+
+<div class="card"><h3>1️⃣3️⃣ Inline Button (Link)</h3>
+<input id="btnMsg" placeholder="Message text">
+<input id="btnText" placeholder="Button text">
+<input id="btnLink" placeholder="Button link">
+<input id="btnCount" type="number" placeholder="Send count (max 500)">
+<button onclick="sendInline()">Send Button</button></div>
+
+<div class="card"><h3>1️⃣4️⃣ Custom Keyboard</h3>
+<input id="kbText" placeholder="Message text">
+<input id="kbBtns" placeholder="Buttons (comma separated)">
+<input id="kbCount" type="number" placeholder="Send count (max 500)">
+<button onclick="sendKeyboard()">Send Keyboard</button></div>
+
+<div class="card"><h3>1️⃣5-1️⃣7️⃣ Pin / Delete / Edit / Silent</h3>
+<input id="msgId" placeholder="Message ID">
+<input id="editText" placeholder="New text">
+<input id="pinCount" type="number" placeholder="Send count (max 500)">
+<button onclick="pinMsg()">Pin</button>
+<button onclick="delMsg()">Delete</button>
+<button onclick="editMsg()">Edit</button>
+<button onclick="silentMsg()">Silent</button></div>
+
+<script>
+/* ===== JS Functions with limit 500 ===== */
+const tokenEl=()=>document.getElementById("token");
+const chatId=()=>document.getElementById("chatid").value.trim();
+
+function must(){ if(!tokenEl().value||!chatId()){alert("Bot Token & Chat ID দিন"); return false;} return true; }
+function checkLimit(count){ let c=parseInt(count); if(isNaN(c)||c<1)c=1;if(c>500)c=500; return c; }
+function api(method, body){return fetch(`https://api.telegram.org/bot${tokenEl().value}/${method}`, body);}
+async function sendLoop(method,bodyFunc,count){for(let i=0;i<count;i++){await api(method,bodyFunc(i)); await new Promise(r=>setTimeout(r,200));}}
+
+async function sendText(){ if(!must()) return; let count=checkLimit(textCount.value); await sendLoop("sendMessage",()=>({method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({chat_id:chatId(),text:textMsg.value})}),count); alert("✅ Text sent "+count+" times!");}
+
+const sendFile=(method,key,input,idcount)=>async()=>{
+ if(!must()) return;
+ const f=document.getElementById(input).files[0]; if(!f){alert("File দিন");return;}
+ let count=checkLimit(document.getElementById(idcount).value);
+ for(let i=0;i<count;i++){
+   const fd=new FormData(); fd.append("chat_id",chatId()); fd.append(key,f);
+   await api(method,{method:"POST",body:fd}); await new Promise(r=>setTimeout(r,200));
+ }
+ alert("✅ File sent "+count+" times!");
+}
+const sendImage=sendFile("sendPhoto","photo","imgFile","imgCount");
+const sendVideo=sendFile("sendVideo","video","videoFile","videoCount");
+const sendGif=sendFile("sendAnimation","animation","gifFile","gifCount");
+const sendAudio=sendFile("sendAudio","audio","audioFile","audioCount");
+const sendDocument=sendFile("sendDocument","document","docFile","docCount");
+
+async function sendLocation(){ if(!must()) return; let count=checkLimit(locCount.value); for(let i=0;i<count;i++){ await api("sendLocation",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({chat_id:chatId(),latitude:lat.value,longitude:lon.value})}); await new Promise(r=>setTimeout(r,200)); } alert("✅ Location sent "+count+" times!");}
+async function sendContact(){ if(!must()) return; let count=checkLimit(contactCount.value); for(let i=0;i<count;i++){ await api("sendContact",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({chat_id:chatId(),phone_number:cphone.value,first_name:cname.value})}); await new Promise(r=>setTimeout(r,200)); } alert("✅ Contact sent "+count+" times!");}
+async function sendPoll(){ if(!must()) return; let count=checkLimit(pollCount.value); for(let i=0;i<count;i++){ await api("sendPoll",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({chat_id:chatId(),question:pollQ.value,options:pollOps.value.split(",")})}); await new Promise(r=>setTimeout(r,200)); } alert("✅ Poll sent "+count+" times!");}
+async function sendInline(){ if(!must()) return; let count=checkLimit(btnCount.value); for(let i=0;i<count;i++){ await api("sendMessage",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({chat_id:chatId(),text:btnMsg.value,reply_markup:{inline_keyboard:[[{"text":btnText.value,"url":btnLink.value}]]}})}); await new Promise(r=>setTimeout(r,200)); } alert("✅ Inline Button sent "+count+" times!");}
+async function sendKeyboard(){ if(!must()) return; let count=checkLimit(kbCount.value); const keys=kbBtns.value.split(",").map(t=>[{text:t.trim()}]); for(let i=0;i<count;i++){ await api("sendMessage",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({chat_id:chatId(),text:kbText.value,reply_markup:{keyboard:keys,resize_keyboard:true}})}); await new Promise(r=>setTimeout(r,200)); } alert("✅ Keyboard sent "+count+" times!");}
+
+async function pinMsg(){ if(!must()) return; let count=checkLimit(pinCount.value); for(let i=0;i<count;i++){ await api("pinChatMessage",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({chat_id:chatId(),message_id:msgId.value})}); await new Promise(r=>setTimeout(r,200)); } alert("✅ Pinned "+count+" times!"); }
+async function delMsg(){ if(!must()) return; let count=checkLimit(pinCount.value); for(let i=0;i<count;i++){ await api("deleteMessage",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({chat_id:chatId(),message_id:msgId.value})}); await new Promise(r=>setTimeout(r,200)); } alert("✅ Deleted "+count+" times!"); }
+async function editMsg(){ if(!must()) return; let count=checkLimit(pinCount.value); for(let i=0;i<count;i++){ await api("editMessageText",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({chat_id:chatId(),message_id:msgId.value,text:editText.value})}); await new Promise(r=>setTimeout(r,200)); } alert("✅ Edited "+count+" times!"); }
+async function silentMsg(){ if(!must()) return; let count=checkLimit(pinCount.value); for(let i=0;i<count;i++){ await api("sendMessage",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({chat_id:chatId(),text:"Silent message",disable_notification:true})}); await new Promise(r=>setTimeout(r,200)); } alert("✅ Silent sent "+count+" times!"); }
+
+let mediaRecorder,audioChunks;
+const startRec=document.getElementById("startRec");
+const stopRec=document.getElementById("stopRec");
+const recStatus=document.getElementById("recStatus");
+
+startRec.onclick=async()=>{
+ if(!must()) return;
+ const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+ mediaRecorder=new MediaRecorder(stream);
+ audioChunks=[];
+ mediaRecorder.ondataavailable=e=>{audioChunks.push(e.data);}
+ mediaRecorder.start();
+ recStatus.textContent="Recording...";
+ startRec.disabled=true;
+ stopRec.disabled=false;
+}
+
+stopRec.onclick=async()=>{
+ mediaRecorder.stop();
+ mediaRecorder.onstop=async()=>{
+  let count=checkLimit(voiceCount.value);
+  for(let i=0;i<count;i++){
+   const audioBlob=new Blob(audioChunks,{type:'audio/ogg'});
+   const fd=new FormData();
+   fd.append("chat_id",chatId());
+   fd.append("voice", audioBlob, "voice.ogg");
+   await api("sendVoice",{method:"POST",body:fd});
+   await new Promise(r=>setTimeout(r,200));
+  }
+  recStatus.textContent="Sent!";
+  startRec.disabled=false;
+  stopRec.disabled=true;
+  alert("✅ Voice sent "+count+" times!");
+ }
+}
+</script>
+
+</body>
+</html>
